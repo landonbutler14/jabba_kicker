@@ -4,6 +4,7 @@ from src.audio_manager import AudioManager
 from src.jabba import Jabba
 from src.player import Player
 from src.button import SimpleButton
+
 BLACK = (0, 0, 0)
 WINDOW_WIDTH = 1200
 WINDOW_HEIGHT = 700
@@ -68,3 +69,4 @@ class Game:
 
 if __name__ == "__main__":
     Game().run()
+    

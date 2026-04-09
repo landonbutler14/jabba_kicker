@@ -117,6 +117,19 @@ class DessertShop():
                 print("Invalid number.")
 
         return Sundae(name, scoops, price, topping, topping_price)
+    def get_payment_type(self) -> str:
+        while True:
+            print("1:CASH\n2:CARD\n3:PHONE")
+            choice = input("Enter payment method: ").strip()
+            if choice == "1":
+                return "CASH"
+            elif choice == "2":
+                return "CARD"
+            elif choice == "3":
+                return "PHONE"
+            else:
+                print("Invalid input. Please choose 1, 2, or 3.")
+
 # Old Main
 # def main():
 #     neworder = Order()
@@ -196,7 +209,8 @@ def main():
 
             case _:            
                 print('Invalid response: Please enter 1-4 or press Enter to finish\n')
-
-    print(tabulate(order.to_list(), tablefmt="fsql"))
+    payment = shop.get_payment_type()
+    order.set_pay_type(payment)
+    print(order)
 if __name__ == "__main__":
     main()

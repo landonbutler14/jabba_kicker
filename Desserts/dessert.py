@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from tabulate import tabulate
 from packaging import Packaging
+from payment import Payable, PayType
 class DessertItem(ABC, Packaging):
     def __init__(self, name:str="", packaging :str =None) ->None:
         self.name = name
@@ -38,7 +39,7 @@ class Cookie(DessertItem):
     def __str__(self):
         return (
             f"{self.name} Cookies ({self.packaging})\n"
-            f"-    {self.cookie_quantity} cookies. @ ${self.price_per_dozen}/dozen:, "
+            f"-    {self.quantity} cookies. @ ${self.price_per_dozen}/dozen:, "
             f"${self.calculate_cost():.2f}, [Tax: ${self.calculate_tax():.2f}]"
             )
 class IceCream(DessertItem):
@@ -71,9 +72,10 @@ class Sundae(IceCream):
             f"${self.calculate_cost():.2f}, [Tax: ${self.calculate_tax():.2f}]"
             )
     
-class Order:
+class Order(Payable):
     def __init__(self)->None:
         self.order = []
+        self._pay_type = "CASH"
     def add(self, item:DessertItem)->None:
         self.order.append(item)
     def __len__(self)->int:
@@ -125,6 +127,11 @@ class Order:
             len(self.order),
             ""
         ])
+        data.append([
+            f"Paid with {self._pay_type}",
+            "",
+            ""
+        ])
 
         return tabulate(data, headers=["Name", "Cost", "Tax"], tablefmt="fsql")
     def to_list(self):
@@ -135,9 +142,13 @@ class Order:
         result = [line.split(",") for line in lines]
 
         return result
-def main():
-    c = Candy("Jelly",2, 4)
-    print(c)
+    def get_pay_type(self) -> PayType:
+        if self._pay_type not in ["CASH", "CARD", "PHONE"]:
+            raise ValueError(f"Invalid payment type: {self._pay_type}")
+        return self._pay_type
 
-if __name__ == "__main__":
-    main()
+    def set_pay_type(self, payment_method: PayType) -> None:
+        if payment_method not in ["CASH", "CARD", "PHONE"]:
+            raise ValueError(f"Invalid payment type: {payment_method}")
+        self._pay_type = payment_method
+
