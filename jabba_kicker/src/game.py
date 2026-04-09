@@ -3,6 +3,7 @@ import sys
 from src.audio_manager import AudioManager
 from src.jabba import Jabba
 from src.player import Player
+from src.button import SimpleButton
 BLACK = (0, 0, 0)
 WINDOW_WIDTH = 1200
 WINDOW_HEIGHT = 700
@@ -11,17 +12,26 @@ FPS = 30
 class Game:
     def __init__(self):
         pygame.init()
+        
+        """Assets to be loaded"""
+        #Window and Clock================================
         self.window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
+        
+        #Audio=========================
         self.audio = AudioManager()
+        
+        #Player==========================
         self.player = Player()
-        
-        # Load assets
+
+        #Background=====================
         self.jabbas_palace = pygame.image.load("jabba_kicker/assets/images/jabbas_palace.jpg").convert()      
-        self.jabbas_palace = pygame.transform.scale(self.jabbas_palace, (WINDOW_WIDTH, WINDOW_HEIGHT))        
+        self.jabbas_palace = pygame.transform.scale(self.jabbas_palace, (WINDOW_WIDTH, WINDOW_HEIGHT))  
+        #Jabba============================
         self.jabba = Jabba(self.window)
+        #Upgrade Button====================
         
-        #start the music
+        #start the music=================
         self.audio.play_music("cantina_band.mp3")
         #============================
         self.running = True

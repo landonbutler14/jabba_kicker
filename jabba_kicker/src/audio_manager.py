@@ -7,7 +7,6 @@ class AudioManager:
 
         # Store paths
         self.base_path = Path(base_path)
-
         # Volume settings
         self.music_volume = 0.5
         self.sfx_volume = 0.7
