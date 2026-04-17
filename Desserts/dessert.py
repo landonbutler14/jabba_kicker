@@ -13,6 +13,23 @@ class DessertItem(ABC, Packaging):
     @abstractmethod
     def calculate_cost(self) -> float:
         pass
+    def __eq__(self, other):
+        return self.calculate_cost() == other.calculate_cost()
+
+    def __ne__(self, other):
+        return self.calculate_cost() != other.calculate_cost()
+
+    def __lt__(self, other):
+        return self.calculate_cost() < other.calculate_cost()
+
+    def __le__(self, other):
+        return self.calculate_cost() <= other.calculate_cost()
+
+    def __gt__(self, other):
+        return self.calculate_cost() > other.calculate_cost()
+
+    def __ge__(self, other):
+        return self.calculate_cost() >= other.calculate_cost()
     
 class Candy(DessertItem):
     def __init__(self, name:str="", candy_weight:float = 0, price_per_pound:float = 0.0) -> None:
@@ -151,4 +168,7 @@ class Order(Payable):
         if payment_method not in ["CASH", "CARD", "PHONE"]:
             raise ValueError(f"Invalid payment type: {payment_method}")
         self._pay_type = payment_method
+    def sort(self):
+        self.order.sort()
+        
 

@@ -19,7 +19,4 @@ course1.add_student("David")
 course2.add_student("Al")
 print(course1)
 print(course2)
-print("==================================="
-      )
-
-
+print("===================================")

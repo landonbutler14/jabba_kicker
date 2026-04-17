@@ -209,6 +209,7 @@ def main():
 
             case _:            
                 print('Invalid response: Please enter 1-4 or press Enter to finish\n')
+    order.sort()
     payment = shop.get_payment_type()
     order.set_pay_type(payment)
     print(order)

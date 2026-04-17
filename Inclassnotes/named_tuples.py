@@ -19,3 +19,4 @@ average_grade = student1.calculate_average_grade()
 print(f"Average Grade: {average_grade:.2f}")
 
 
+

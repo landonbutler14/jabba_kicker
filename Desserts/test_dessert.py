@@ -9,7 +9,16 @@ def test_calculate_tax():
     # cost =6
     # tax = 6*7.25% = 0.44
     assert candy.calculate_tax() == 0.43
+def test_comparisons():
+    item1 = Candy("A", 1.0, 2.0)   # cost = 2.0
+    item2 = Candy("B", 2.0, 2.0)   # cost = 4.0
 
+    assert item1 < item2
+    assert item1 <= item2
+    assert item2 > item1
+    assert item2 >= item1
+    assert item1 != item2
+    assert not (item1 == item2)
 
 
 

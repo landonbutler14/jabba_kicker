@@ -1,5 +1,5 @@
 import pytest
-from dessert import Order
+from dessert import Order, Candy
 
 def test_cash_payment():
     order = Order()
@@ -26,3 +26,16 @@ def test_invalid_get_payment():
     order._pay_type = "INVALID"
     with pytest.raises(ValueError):
         order.get_pay_type()
+def test_order_sort():
+    order = Order()
+
+    item1 = Candy("Cheap", 1.0, 1.0)   # cost = 1
+    item2 = Candy("Expensive", 1.0, 5.0) # cost = 5
+
+    order.add(item2)
+    order.add(item1)
+
+    order.sort()
+
+    assert order.order[0] == item1
+    assert order.order[1] == item2
