@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from tabulate import tabulate
 from packaging import Packaging
 from payment import Payable, PayType
+from combine import Combinable
 class DessertItem(ABC, Packaging):
     def __init__(self, name:str="", packaging :str =None) ->None:
         self.name = name
@@ -44,6 +45,16 @@ class Candy(DessertItem):
             f"-    {self.candy_weight} lbs. @ ${self.price_per_pound}/lb:, "
             f"${self.calculate_cost():.2f}, [Tax: ${self.calculate_tax():.2f}]"
             )    
+    def can_combine(self, other: "Candy") -> bool:
+        return (isinstance(other, Candy) and
+                self.name == other.name and
+                self.price_per_pound == other.price_per_pound)
+
+    def combine(self, other: "Candy") -> "Candy":
+        if not isinstance(other, Candy):
+            raise TypeError("Can only combine with another Candy item")
+        self.candy_weight += other.candy_weight
+        return self
     
 class Cookie(DessertItem):
     def __init__(self, name:str="",quantity:int = 0, price_per_dozen:float = 0.0) ->None:
@@ -59,6 +70,16 @@ class Cookie(DessertItem):
             f"-    {self.quantity} cookies. @ ${self.price_per_dozen}/dozen:, "
             f"${self.calculate_cost():.2f}, [Tax: ${self.calculate_tax():.2f}]"
             )
+    def can_combine(self, other: "Cookie") -> bool:
+        return (isinstance(other, Cookie) and
+                self.name == other.name and
+                self.price_per_dozen == other.price_per_dozen)
+
+    def combine(self, other: "Cookie") -> "Cookie":
+        if not isinstance(other, Cookie):
+            raise TypeError("Can only combine with another Cookie item")
+        self.quantity += other.quantity
+        return self
 class IceCream(DessertItem):
     def __init__(self, name:str="", scoop_count:int =0, price_per_scoop:float = 0.0) ->None:
         super().__init__(name, packaging = "Bowl")
@@ -94,6 +115,13 @@ class Order(Payable):
         self.order = []
         self._pay_type = "CASH"
     def add(self, item:DessertItem)->None:
+        self.order.append(item)
+    def add(self, item):
+        if isinstance(item, Combinable):
+            for existing in self.order:
+                if isinstance(existing, Combinable) and existing.can_combine(item):
+                    existing.combine(item)
+                    return
         self.order.append(item)
     def __len__(self)->int:
         return len(self.order)
